@@ -1,0 +1,66 @@
+/* Night-pass palette: ink blue ground, snow text, danger red, gear gold. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 7px 14px; background: #0b1020; color: #e8ecf4;
+  font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+}
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+h1 { margin: 0; font-size: 23px; letter-spacing: 2px; color: #ffd97a; }
+.title p { margin: 3px 0 8px; font-size: 13.5px; color: #b9c4da; max-width: 980px; }
+.peak { white-space: pre; color: #7fa6d9; font-size: 13px; line-height: 1.05; text-align: right; }
+main { display: grid; grid-template-columns: 632px minmax(0, 1fr); gap: 12px; align-items: start; }
+.map-wrap { position: relative; flex: 0 0 auto; }
+#map {
+  margin: 0; padding: 8px 10px; background: #101830; border: 2px solid #33507e; border-radius: 8px;
+  font-size: 19px; line-height: 1.0; letter-spacing: 2px;
+}
+#map .c { display: inline-block; width: 1ch; text-align: center; }
+.rock { color: #5b6b8c; } .pine { color: #57c785; } .boulder { color: #9aa7bd; }
+.path { color: #cbb98a; } .grass { color: #7fae6d; } .scree { color: #d8a35d; }
+.ice { color: #a8dcff; } .dark { color: #6f7fd9; } .gate { color: #e08cff; font-weight: 700; }
+.shrine { color: #ffd97a; font-weight: 700; } .camp { color: #ffb35c; font-weight: 700; }
+.cairn { color: #7ef0d4; font-weight: 700; } .exit { color: #ffffff; font-weight: 700; background: #33507e; }
+.foe { color: #ff6b5e; font-weight: 700; } .beast { color: #ff2e63; font-weight: 700; background: #3d0a1c; }
+.gear { color: #ffd97a; font-weight: 700; } .supply { color: #f4e3b2; }
+.player { color: #0b1020; background: #ffd97a; font-weight: 700; border-radius: 2px; }
+.memory { opacity: 0.38; } .void { color: transparent; }
+.line { background: #5a2418; } .target { background: #8c1d18; outline: 1px solid #ff6b5e; }
+#strip { margin-top: 7px; font-size: 11.5px; color: #93a5c4; display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+#strip .region { padding: 2px 6px; border: 1px solid #2a3c5f; border-radius: 10px; }
+#strip .now { background: #ffd97a; color: #0b1020; font-weight: 700; }
+#strip .changed { border-color: #8c4a18; color: #e8b07a; }
+#log {
+  margin-top: 7px; min-height: 52px; padding: 7px 10px; background: #0e1528;
+  border: 1px solid #2a3c5f; border-radius: 8px; font-size: 12.5px; line-height: 1.4; color: #cfd9ec;
+}
+#log div:last-child { color: #ffd97a; }
+aside { min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.panel { background: #101830; border: 1px solid #2a3c5f; border-radius: 8px; padding: 9px 12px; }
+.panel h2 { margin: 0 0 4px; font-size: 17px; color: #ffd97a; letter-spacing: 0.5px; }
+.panel h3 { margin: 8px 0 3px; font-size: 13px; color: #9fc1ee; text-transform: uppercase; letter-spacing: 1px; }
+.panel ul { margin: 2px 0; padding-left: 17px; font-size: 12.5px; line-height: 1.4; }
+.quest-line { font-size: 13px; color: #b9c4da; }
+.clue { margin-top: 5px; font-size: 13px; line-height: 1.45; color: #7ef0d4; }
+.gate-line { margin-top: 5px; font-size: 13px; color: #e08cff; }
+.vitals { font-size: 13.5px; line-height: 1.6; }
+.bar { letter-spacing: 0; } .hpbar { color: #57c785; } .stbar { color: #7fa6d9; }
+.supplies { color: #b9c4da; font-size: 13px; }
+.intents.hot { border-color: #8c1d18; box-shadow: 0 0 0 1px #8c1d18 inset; }
+.intents li.danger { color: #ffb3ab; }
+.intents .hp { color: #93a5c4; }
+.choices li b { color: #ffd97a; }
+.end {
+  position: absolute; inset: 60px 40px auto; padding: 22px 28px; text-align: center;
+  background: rgba(8, 12, 26, 0.94); border: 3px solid #ffd97a; border-radius: 12px; font-size: 16px;
+}
+.end:empty { display: none; }
+.end.dead { border-color: #ff2e63; }
+.end h2 { margin: 0 0 8px; font-size: 30px; letter-spacing: 2px; }
+.end .stats { color: #ffd97a; }
+footer { margin-top: 9px; font-size: 12.5px; color: #93a5c4; line-height: 1.55; }
+.controls b { color: #e8ecf4; }
+#legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 3px; }
+.legend-item b { color: #ffd97a; }
+.credits { margin-top: 3px; color: #7186a8; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 900px) { main { flex-direction: column; } #map { font-size: 13px; } }

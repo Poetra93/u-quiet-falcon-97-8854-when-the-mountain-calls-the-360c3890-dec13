@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — the pass prices every step</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1>WHEN THE MOUNTAIN CALLS</h1>
+    <p>An ASCII roguelike of nine regions. Every foe declares its next move — price your step, carry the right gear, and come back through a changed pass. Death ends the run.</p>
+  </div>
+  <div class="peak" aria-hidden="true">      /\
+     /  \
+    / /\  \
+   / /  \  \
+__/ /    \  \__</div>
+</header>
+<main>
+  <section class="map-wrap">
+    <pre id="map" aria-label="ASCII map of the mountain pass"></pre>
+    <div id="end"></div>
+    <div id="strip" aria-label="The nine regions"></div>
+    <div id="log" aria-label="Expedition log"></div>
+  </section>
+  <aside id="side"></aside>
+</main>
+<footer>
+  <div class="controls"><b>Move</b> arrows / WASD / QEZC diagonals · <b>.</b> brace/wait · <b>x</b> shove ·
+    <b>f</b> throw stone · <b>r</b> throw ration (bait) · <b>E</b> eat · <b>Q</b> tonic · <b>g</b> ring bell ·
+    <b>1–4</b> drop gear · <b>R</b> new seed · bump a foe to strike it</div>
+  <div id="legend"></div>
+  <div class="credits">Art: original ASCII glyphs drawn in code — no external asset packs, nothing to credit but the mountain.
+    Original game; no libraries. Seed in the URL (?seed=1234) rebuilds the same pass, quest and clue.</div>
+</footer>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
